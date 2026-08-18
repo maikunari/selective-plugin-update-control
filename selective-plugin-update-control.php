@@ -1,11 +1,13 @@
 <?php
 /*
 Plugin Name: Selective Plugin Update Control
-Plugin URI: https://github.com/maikunari/disable-plugin-updates
+Plugin URI: https://github.com/maikunari/selective-plugin-update-control
 Description: Allows selective disabling of plugin updates, giving administrators control over which plugins receive updates.
 Version: 1.1.0
+Requires at least: 5.0
+Requires PHP: 7.2
 Author: maikunari
-Author URI: https://github.com/maikunari  
+Author URI: https://github.com/maikunari
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: selective-plugin-update-control
@@ -24,6 +26,7 @@ class Selective_Plugin_Update_Control {
         add_action('admin_init', [$this, 'register_settings']);
         add_filter('site_transient_update_plugins', [$this, 'disable_plugin_updates']);
         add_filter('plugin_action_links', [$this, 'add_notification_indicator'], 10, 4);
+        add_filter('network_admin_plugin_action_links', [$this, 'add_notification_indicator'], 10, 4);
         add_action('admin_enqueue_scripts', [$this, 'add_indicator_styles']);
     }
 
@@ -40,7 +43,28 @@ class Selective_Plugin_Update_Control {
 
     // Register settings
     public function register_settings() {
-        register_setting('plugin_update_control_group', $this->option_name);
+        register_setting('plugin_update_control_group', $this->option_name, [
+            'type' => 'array',
+            'sanitize_callback' => [$this, 'sanitize_disabled_plugins'],
+            'default' => [],
+        ]);
+    }
+
+    // Only accept an array keyed by installed plugin files
+    public function sanitize_disabled_plugins($input) {
+        if (!is_array($input)) {
+            return [];
+        }
+        if (!function_exists('get_plugins')) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+        $sanitized = [];
+        foreach (array_keys(get_plugins()) as $plugin_file) {
+            if (isset($input[$plugin_file])) {
+                $sanitized[$plugin_file] = 1;
+            }
+        }
+        return $sanitized;
     }
 
     // Render admin page
@@ -88,8 +112,8 @@ class Selective_Plugin_Update_Control {
         }
 
         $disabled_plugins = get_option($this->option_name, []);
-        
-        if (!empty($disabled_plugins)) {
+
+        if (is_array($disabled_plugins) && !empty($disabled_plugins) && isset($value->response)) {
             foreach (array_keys($disabled_plugins) as $plugin_file) {
                 unset($value->response[$plugin_file]);
             }
