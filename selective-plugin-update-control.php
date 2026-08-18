@@ -30,8 +30,8 @@ class Selective_Plugin_Update_Control {
     // Add admin menu page
     public function add_admin_menu() {
         add_options_page(
-            'Plugin Update Control',
-            'Plugin Updates',
+            __('Plugin Update Control', 'selective-plugin-update-control'),
+            __('Plugin Updates', 'selective-plugin-update-control'),
             'manage_options',
             'plugin-update-control',
             [$this, 'render_admin_page']
@@ -47,7 +47,7 @@ class Selective_Plugin_Update_Control {
     public function render_admin_page() {
         ?>
         <div class="wrap">
-            <h1>Plugin Update Control</h1>
+            <h1><?php echo esc_html__('Plugin Update Control', 'selective-plugin-update-control'); ?></h1>
             <form method="post" action="options.php">
                 <?php
                 settings_fields('plugin_update_control_group');
@@ -58,8 +58,8 @@ class Selective_Plugin_Update_Control {
                 ?>
                 <table class="form-table">
                     <tr>
-                        <th>Plugin</th>
-                        <th>Disable Updates</th>
+                        <th><?php echo esc_html__('Plugin', 'selective-plugin-update-control'); ?></th>
+                        <th><?php echo esc_html__('Disable Updates', 'selective-plugin-update-control'); ?></th>
                     </tr>
                     <?php foreach ($plugins as $plugin_file => $plugin_data): ?>
                         <tr>
@@ -101,7 +101,7 @@ class Selective_Plugin_Update_Control {
     public function add_notification_indicator($actions, $plugin_file, $plugin_data, $context) {
         $disabled_plugins = get_option($this->option_name, []);
         if (isset($disabled_plugins[$plugin_file])) {
-            $indicator = '<span class="update-disabled-indicator" title="Updates disabled">●</span>';
+            $indicator = '<span class="update-disabled-indicator" title="' . esc_attr__('Updates disabled', 'selective-plugin-update-control') . '">●</span>';
             return array_merge($actions, ['indicator' => $indicator]);
         }
         return $actions;
@@ -117,4 +117,3 @@ class Selective_Plugin_Update_Control {
 
 // Initialize the plugin
 new Selective_Plugin_Update_Control();
-?>
