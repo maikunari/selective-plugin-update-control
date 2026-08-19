@@ -4,8 +4,8 @@ Plugin Name: Selective Plugin Update Control
 Plugin URI: https://github.com/maikunari/selective-plugin-update-control
 Description: Allows selective disabling of plugin updates, giving administrators control over which plugins receive updates.
 Version: 1.1.0
-Requires at least: 5.0
-Requires PHP: 7.2
+Requires at least: 6.0
+Requires PHP: 7.4
 Author: Mike Sewell
 Author URI: https://sonicpixel.io
 License: GPLv2 or later
