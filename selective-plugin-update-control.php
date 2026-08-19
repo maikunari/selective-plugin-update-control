@@ -6,8 +6,8 @@ Description: Allows selective disabling of plugin updates, giving administrators
 Version: 1.1.0
 Requires at least: 5.0
 Requires PHP: 7.2
-Author: maikunari
-Author URI: https://github.com/maikunari
+Author: Mike Sewell
+Author URI: https://sonicpixel.io
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: selective-plugin-update-control
