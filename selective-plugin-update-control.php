@@ -6,7 +6,7 @@ Description: Allows selective disabling of plugin updates, giving administrators
 Version: 1.1.0
 Requires at least: 6.0
 Requires PHP: 7.4
-Author: Mike Sewell
+Author: Sonic Pixel
 Author URI: https://sonicpixel.io
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
